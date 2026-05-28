@@ -1,0 +1,100 @@
+{
+  "id": "departmentReportingDashboard",
+  "securityDomains": [
+    "ManageCustomWorktags"
+  ],
+  "endPoints": [
+    {
+      "baseUrlType": "COMMON",
+      "name": "currLoginUser",
+      "authType": "sso",
+      "url": "/workers/me"
+    },
+    {
+      "baseUrlType": "app",
+      "name": "asuAuditWorktagRequest",
+      "authType": "sso",
+      "url": "/asuAuditWorktagRequests",
+      "_url": "<% 
+                  var limitScript = empty pagingVariables.limit ? 50 : pagingVariables.limit;
+                  var offsetScript = empty pagingVariables.offset ? 0 : pagingVariables.offset;
+                  var query = 'SELECT id, departmentOrCollegeID, asuAuditReferenceID, asuAuditDescription FROM ' + site.applicationId + '_asuAuditWorktagRequests ORDER BY submittedDate DESC';
+                  return '/data?limit=' + limitScript + '&offset=' + offsetScript + '&query=' + query.urlEncode();
+                  //var query = 'SELECT workdayID as id, programReferenceID, programDescription, initiatedBy, requestSubmitted, cf_CFXTNDLRVBPStatus, cf_CFXTNDLRVCompletedOn FROM ' + site.applicationId + '_programRequests ORDER BY requestSubmitted DESC';
+                  //return '/data?limit=' + limitScript + '&offset=' + offsetScript + '&query=' + query.urlEncode();
+                %>"
+    }
+  ],
+  "presentation": {
+    "_pageType": "edit",
+    "enabled": false,
+    "title": {
+      "type": "title",
+      "label": "Department Reporting Worktag Requests Dashboard"
+    },
+    "body": {
+      "type": "section",
+      "children": [
+        {
+          "type": "section",
+          "horizonatl": false,
+          "children": [
+            {
+              "type": "button",
+              "taskReference": {
+                "type": "taskReference",
+                "taskId": "requestWorktag"
+              },
+              "label": "Request Worktag",
+              "action": "PRIMARY",
+              "commandHttpMethod": "GET"
+            },
+            {
+              "type": "button",
+              "taskReference": {
+                "type": "taskReference",
+                "taskId": "home"
+              },
+              "label": "Home",
+              "action": "PRIMARY",
+              "commandHttpMethod": "GET"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "visible": true,
+          "children": [
+            {
+              "type": "readOnlyText",
+              "id": "helpText",
+              "value": "To review the businsess process approvals for your Worktag Requests, run the All Worktag Request Status report."
+            },
+            {
+              "type": "pod",
+              "podId": "gridAcademicEmployee"
+            },
+            {
+              "type": "pod",
+              "podId": "gridDepartmentReporting"
+            },
+            {
+              "type": "pod",
+              "podId": "gridDepartmentReportingRoll"
+            }
+          ]
+        }
+      ]
+    },
+    "footer": {
+      "type": "footer",
+      "children": [
+        {
+          "type": "richText",
+          "enabled": "false",
+          "value": "Powered By<br><b>Workday Extend</b>"
+        }
+      ]
+    }
+  }
+}

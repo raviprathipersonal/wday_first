@@ -1,0 +1,53 @@
+{
+  "podId": "fieldsDepartmentReportingRoll",
+  "seed": {
+    "parameters": [
+      "visibleOption"
+    ],
+    "template": {
+      "type": "section",
+      "id": "departmentReportingRollSection",
+      "visible": "false",
+      "children": [
+        {
+          "type": "text",
+          "label": "Department or College",
+          "id": "departmentReportingRollOrCollegeID",
+          "required": "false",
+          "onChange": "<%
+                            if (!empty self.value){
+                              if (self.value.length() > 62) {
+                                self.setError('Department or College Description must not exceed 62 characters');
+                              } else {
+                                self.clearError();
+                              }
+                            } else {
+                              self.clearError();
+                            }
+                          %>",
+          "valueOutBinding": "departmentReportingRollWorktagRequestTestsPOST.departmentReportingRollOrCollegeID"
+        },
+        {
+          "type": "text",
+          "label": "Department or College Prefix:",
+          "id": "departmentReportingRollPrefix",
+          "required": "false",
+          "valueOutBinding": "departmentReportingRollWorktagRequestTestsPOST.departmentReportingRollOrCollegePrefix"
+        },
+        {
+          "type": "text",
+          "label": "Department Reporting Roll Description:",
+          "id": "departmentReportingRollDescription",
+          "required": "false",
+          "valueOutBinding": "departmentReportingRollWorktagRequestTestsPOST.departmentReportingRollDescriptor"
+        },
+        {
+          "type": "textArea",
+          "label": "Comments or Special Instructions:",
+          "id": "commentsOrspecialInstructions",
+          "valueOutBinding": "departmentReportingRollWorktagRequestTestsPOST.commentsOrSpecialInstructions"
+        }
+      ]
+    }
+  }
+}

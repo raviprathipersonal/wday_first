@@ -1,0 +1,67 @@
+{
+  "id": 4,
+  "name": "AcademicEmployeeWorktagRequestTest",
+  "label": "Academic Employee Worktag Request Test",
+  "defaultSecurityDomains": [
+    "ManageCustomWorktags"
+  ],
+  "defaultCollection": {
+    "name": "academicEmployeeWorktagRequestTests",
+    "label": "Academic Employee Worktag Request Tests"
+  },
+  "fields": [
+    {
+      "id": 1,
+      "name": "departmentOrCollegeID",
+      "type": "TEXT",
+      "label": "Department or College ID:",
+      "isReferenceId": false,
+      "useForDisplay": true
+    },
+    {
+      "id": 2,
+      "name": "academicLastName",
+      "type": "TEXT",
+      "label": "Academic Employee Last Name:"
+    },
+    {
+      "id": 3,
+      "name": "academicFirstName",
+      "type": "TEXT",
+      "label": "Academic Employee First Name:"
+    },
+    {
+      "id": 4,
+      "name": "academicEmployeeIDLastFourDigits",
+      "type": "TEXT",
+      "label": "Academic Employee Last Four Digits of ASU Employee ID:"
+    },
+    {
+      "id": 5,
+      "name": "commentsOrSpecialInstructions",
+      "type": "TEXT"
+    },
+    {
+      "id": 6,
+      "name": "academicEmployeeReferenceID",
+      "type": "TEXT",
+      "isReferenceId": false,
+      "useForDisplay": false,
+      "label": "Academic Employee Reference ID"
+    },
+    {
+      "id": 7,
+      "name": "submittedDate",
+      "type": "DATE",
+      "precision": "SECOND"
+    },
+    {
+      "id": 8,
+      "name": "submittedBy",
+      "type": "SINGLE_INSTANCE",
+      "useForDisplay": false,
+      "target": "WORKER",
+      "secureByTarget": true
+    }
+  ]
+}

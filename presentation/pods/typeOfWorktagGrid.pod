@@ -1,0 +1,62 @@
+{
+  "podId": "typeOfWorktagGrid",
+  "seed": {
+    "template": {
+      "type": "dropdown",
+      "label": "Select the Worktag type",
+      "id": "typesOfWorktagGrid",
+      "required": "false",
+      "onChange": "<% 
+                        typesOfWorktagGrid.clearError();
+                        
+                        if (!empty self.value) { 
+                          if (self.selectedEntries[0].id == 'ASU Audit'){
+                            myWorktagRequestsGrid.setVisible(true);
+                            myDepartmentReportingRequestsGrid.setVisible(false);
+                            myDepartmentReportingRollRequestsGrid.setVisible(false);
+                            myAcademicEmployeeRequestsGrid.setVisible(false); 
+                          } else if (self.selectedEntries[0].id == 'Department Reporting') {
+                            myDepartmentReportingRequestsGrid.setVisible(true);
+                            myWorktagRequestsGrid.setVisible(false);
+                            myDepartmentReportingRollRequestsGrid.setVisible(false);
+                            myAcademicEmployeeRequestsGrid.setVisible(false);
+                          } else if (self.selectedEntries[0].id == 'Department Reporting Roll') {
+                            myDepartmentReportingRollRequestsGrid.setVisible(true);
+                            myWorktagRequestsGrid.setVisible(false);
+                            myDepartmentReportingRequestsGrid.setVisible(false);
+                            myAcademicEmployeeRequestsGrid.setVisible(false);
+                          } else if (self.selectedEntries[0].id == 'Academic Employee') {
+                            myAcademicEmployeeRequestsGrid.setVisible(true);
+                            myWorktagRequestsGrid.setVisible(false);
+                            myDepartmentReportingRequestsGrid.setVisible(false);
+                            myDepartmentReportingRollRequestsGrid.setVisible(false);
+                          }
+                        } else {
+                            myWorktagRequestsGrid.setVisible(false);
+                            myDepartmentReportingRequestsGrid.setVisible(false);
+                            myDepartmentReportingRollRequestsGrid.setVisible(false);
+                            myAcademicEmployeeRequestsGrid.setVisible(false);
+                          }
+                        
+                      %>",
+      "instanceList": [
+        {
+          "id": "ASU Audit",
+          "descriptor": "ASU Audit (Worktag)"
+        },
+        {
+          "id": "Department Reporting",
+          "descriptor": "Department Reporting (Worktag)"
+        },
+        {
+          "id": "Department Reporting Roll",
+          "descriptor": "Department Reporting Roll (Organization)"
+        },
+        {
+          "id": "Academic Employee",
+          "descriptor": "Academic Employee (Organization)"
+        }
+      ]
+    }
+  }
+}

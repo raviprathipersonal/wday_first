@@ -1,0 +1,60 @@
+{
+  "id": 1,
+  "name": "ASUAuditWorktagsRequest",
+  "label": "ASU Audit Worktags Request",
+  "defaultSecurityDomains": [
+    "ManageCustomWorktags"
+  ],
+  "defaultCollection": {
+    "name": "asuAuditWorktagsRequests",
+    "label": "ASU Audit Worktags Requests"
+  },
+  "fields": [
+    {
+      "id": 1,
+      "name": "departmentOrCollegeID",
+      "type": "TEXT",
+      "label": "Department or College ID",
+      "isReferenceId": false,
+      "useForDisplay": true
+    },
+    {
+      "id": 2,
+      "name": "departmentOrCollegePrefix",
+      "type": "TEXT"
+    },
+    {
+      "id": 3,
+      "name": "asuAuditDescription",
+      "type": "TEXT",
+      "label": "ASU Audit Description"
+    },
+    {
+      "id": 4,
+      "name": "commentsOrSpecialInstructions",
+      "type": "TEXT"
+    },
+    {
+      "id": 5,
+      "name": "asuAuditReferenceID",
+      "type": "TEXT",
+      "isReferenceId": false,
+      "useForDisplay": false,
+      "label": "ASU Audit Reference ID"
+    },
+    {
+      "id": 6,
+      "name": "submittedDate",
+      "type": "DATE",
+      "precision": "SECOND"
+    },
+    {
+      "id": 7,
+      "name": "submittedBy",
+      "type": "SINGLE_INSTANCE",
+      "useForDisplay": false,
+      "target": "WORKER",
+      "secureByTarget": true
+    }
+  ]
+}

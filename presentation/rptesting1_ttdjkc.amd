@@ -1,0 +1,102 @@
+{
+  "appProperties": [ ],
+  "tasks": [
+    {
+      "id": "home",
+      "routingPattern": "/",
+      "page": {
+        "id": "home"
+      }
+    },
+    {
+      "id": "requestWorktag",
+      "routingPattern": "createWorktag",
+      "page": {
+        "id": "requestWorktag"
+      }
+    },
+    {
+      "id": "departmentReportingDashboard",
+      "routingPattern": "/departmentReportingDashboard",
+      "page": {
+        "id": "departmentReportingDashboard"
+      }
+    },
+    {
+      "id": "asuAuditDashboard",
+      "routingPattern": "/asuAuditDashboard",
+      "page": {
+        "id": "asuAuditDashboard"
+      }
+    },
+    {
+      "id": "review",
+      "routingPattern": "/review/{eventStepId}",
+      "page": {
+        "id": "review"
+      }
+    },
+    {
+      "id": "approve",
+      "routingPattern": "/approve/{eventId}",
+      "page": {
+        "id": "approve"
+      }
+    },
+    {
+      "id": "viewDetails",
+      "routingPattern": "/viewDetails",
+      "page": {
+        "id": "approve"
+      }
+    },
+    {
+      "id": "details",
+      "routingPattern": "/details/{eventId}",
+      "page": {
+        "id": "approve"
+      }
+    },
+    {
+      "id": "revise",
+      "routingPattern": "revise/{eventStepId}",
+      "page": {
+        "id": "review"
+      }
+    },
+    {
+      "id": "request",
+      "routingPattern": "/request",
+      "page": {
+        "id": "request"
+      }
+    }
+  ],
+  "applicationId": "rptesting1_ttdjkc",
+  "dataProviders": [
+    {
+      "key": "app",
+      "value": "https://api.workday.com/apps/<% site.applicationId %>/v1"
+    },
+    {
+      "key": "COMMON",
+      "value": "https://api.workday.com/common/v1"
+    },
+    {
+      "key": "WQL",
+      "value": "https://api.workday.com/wql/v1"
+    },
+    {
+      "key": "BUSINESS-PROCESS",
+      "value": "https://api.workday.com/businessProcess/v1"
+    },
+    {
+      "key": "BUSINESS-OBJECT",
+      "value": "https://api.workday.com/apps/<% site.applicationId %>/v1"
+    },
+    {
+      "key": "ORCHESTRATE",
+      "value": "<% 'https://api.workday.com/orchestrate/v1/apps/' + site.applicationId + '/orchestrations/' %>"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "podId": "typeOfWorktag",
+  "seed": {
+    "template": {
+      "type": "dropdown",
+      "label": "Select the Optional Worktag type",
+      "id": "typesOfWorktag",
+      "required": "true",
+      "onChange": "<% 
+                        typesOfWorktag.clearError();
+                        
+                        if (!empty self.value) { 
+                          if (self.selectedEntries[0].id == 'ASU Audit'){
+                            asuAuditSection.setVisible(true); departmentReportingSection.setVisible(false);
+                            departmentReportingRollSection.setVisible(false); academicEmployeeSection.setVisible(false);
+                            departmentOrCollegePrefix.setVisible(true);
+                            departmentOrCollegeID.setRequired(true);
+                            departmentOrCollegePrefix.setRequired(true);
+                            asuAuditDescription.setRequired(true);
+                          } else if (self.selectedEntries[0].id == 'Department Reporting'){
+                            departmentReportingSection.setVisible(true); asuAuditSection.setVisible(false);
+                            departmentReportingRollSection.setVisible(false); academicEmployeeSection.setVisible(false);
+                            departmentReportingOrCollegeID.setRequired(true);
+                            departmentReportingOrCollegePrefix.setRequired(true);
+                            departmentReportingDescription.setRequired(true);
+                          } else if (self.selectedEntries[0].id == 'Department Reporting Roll'){
+                            departmentReportingRollSection.setVisible(true); asuAuditSection.setVisible(false); 
+                            departmentReportingSection.setVisible(false); academicEmployeeSection.setVisible(false);
+                          } else if (self.selectedEntries[0].id == 'Academic Employee'){
+                            academicEmployeeSection.setVisible(true); asuAuditSection.setVisible(false); 
+                            departmentReportingSection.setVisible(false); departmentReportingRollSection.setVisible(false);
+                          } 
+                        } else {
+                          asuAuditSection.setVisible(false);
+                          departmentReportingSection.setVisible(false);
+                          departmentReportingRollSection.setVisible(false); 
+                          academicEmployeeSection.setVisible(false);
+                        }
+                      %>",
+      "instanceList": [
+        {
+          "id": "ASU Audit",
+          "descriptor": "ASU Audit (Worktag)"
+        },
+        {
+          "id": "Department Reporting",
+          "descriptor": "Department Reporting (Worktag)"
+        },
+        {
+          "id": "Department Reporting Roll",
+          "descriptor": "Department Reporting Roll (Organization)"
+        },
+        {
+          "id": "Academic Employee",
+          "descriptor": "Academic Employee (Organization)"
+        }
+      ]
+    }
+  }
+}

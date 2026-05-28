@@ -1,0 +1,54 @@
+{
+  "podId": "fieldsDepartmentReporting",
+  "seed": {
+    "parameters": [
+      "visibleOption"
+    ],
+    "template": {
+      "type": "section",
+      "id": "departmentReportingSection",
+      "visible": "false",
+      "children": [
+        {
+          "type": "text",
+          "label": "Department Reporting or College",
+          "id": "departmentReportingOrCollegeID",
+          "required": "false",
+          "onChange": "<%
+                            if (!empty self.value){
+                              if (self.value.length() > 62) {
+                                self.setError('Department or College Description must not exceed 62 characters');
+                              } else {
+                                self.clearError();
+                              }
+                            } else {
+                              self.clearError();
+                            }
+                          %>",
+          "value": "<% departmentReportingWorktagRequestTests.departmentReportingOrCollegeID ?: '' %>",
+          "valueOutBinding": "departmentReportingWorktagRequestTestsPOST.departmentReportingOrCollegeID"
+        },
+        {
+          "type": "text",
+          "label": "Department or College Prefix:",
+          "id": "departmentReportingOrCollegePrefix",
+          "required": "false",
+          "valueOutBinding": "departmentReportingWorktagRequestTestsPOST.departmentReportingOrCollegePrefix"
+        },
+        {
+          "type": "text",
+          "label": "Department Reporting Description:",
+          "id": "departmentReportingDescription",
+          "required": "false",
+          "valueOutBinding": "departmentReportingWorktagRequestTestsPOST.departmentReportingDescription"
+        },
+        {
+          "type": "textArea",
+          "label": "Comments or Special Instructions:",
+          "id": "commentsOrspecialInstructions",
+          "valueOutBinding": "departmentReportingWorktagRequestTestsPOST.commentsOrSpecialInstructions"
+        }
+      ]
+    }
+  }
+}

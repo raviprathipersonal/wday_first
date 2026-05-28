@@ -1,0 +1,86 @@
+{
+  "id": "approve",
+  "securityDomains": [
+    "ManageCustomWorktags"
+  ],
+  "endPoints": [
+    {
+      "baseUrlType": "COMMON",
+      "name": "userInfo",
+      "authType": "sso",
+      "url": "/userInfo"
+    },
+    {
+      "baseUrlType": "COMMON",
+      "name": "currLoginUser",
+      "authType": "sso",
+      "url": "/workers/me"
+    },
+    {
+      "baseUrlType": "WQL",
+      "name": "getRequestId",
+      "authType": "sso",
+      "url": "<%
+              var query = 'SELECT businessProcessTarget FROM ' + site.applicationId + '_createASUAuditWorktagRequestEvents WHERE workdayID = \\'' + queryParams.eventId + '\\'';
+              return '/data?query=' + query.urlEncode() %>",
+      "exclude": "<% empty(queryParams.eventId) %>",
+      "_comment": "If this page is accessed as an inbox task instead of using View Details button, this WQL call gets the offer letter ID by looking at the BP target"
+    },
+    {
+      "baseUrlType": "BUSINESS-OBJECT",
+      "name": "asuAuditWorktagRequest",
+      "authType": "sso",
+      "_url": "/asuAuditWorktagRequests",
+      "url": "<%
+                  var requestId1 = queryParams.requestId ? queryParams.requestId : getRequestId.data[0].businessProcessTarget.id;
+                  console.info('request id1: ' + json:asJSON(requestId1));
+                  return '/asuAuditWorktagRequests/' + queryParams.requestId;
+              %>",
+      "_exclude": "<% empty(queryParams.eventId) %>"
+    }
+  ],
+  "presentation": {
+    "headerSize": "VPS_DEFAULT",
+    "title": {
+      "type": "title",
+      "label": "Worktag Request Details"
+    },
+    "preferredLabelPosition": "aside",
+    "body": {
+      "type": "section",
+      "horizontal": false,
+      "children": [
+        {
+          "type": "readOnlyText",
+          "id": "helpText",
+          "value": "To review the business process approvals for your Worktag, navigate to your Inbox Archive, locate your Worktag request and select Process."
+        },
+        {
+          "type": "section",
+          "id": "worktagDetails",
+          "label": "Worktag Information",
+          "children": [
+            {
+              "type": "pod",
+              "podId": "fieldsASUAudit",
+              "parameters": {
+                "visibleOption": "true"
+              }
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "render": "<% empty(queryParams.eventId) %>",
+          "taskReference": {
+            "type": "taskReference",
+            "taskId": "root"
+          },
+          "label": "Return to My Worktag Requests",
+          "action": "AUXILIARY",
+          "commandHttpMethod": "GET"
+        }
+      ]
+    }
+  }
+}

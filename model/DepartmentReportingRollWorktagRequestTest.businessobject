@@ -1,0 +1,61 @@
+{
+  "id": 3,
+  "name": "DepartmentReportingRollWorktagRequestTest",
+  "label": "Department Reporting Roll Worktag Request Test",
+  "defaultSecurityDomains": [
+    "ManageCustomWorktags"
+  ],
+  "defaultCollection": {
+    "name": "departmentReportingRollWorktagRequestTests",
+    "label": "Department Reporting Roll Worktag Request Tests"
+  },
+  "fields": [
+    {
+      "id": 1,
+      "name": "departmentReportingOrCollegeID",
+      "type": "TEXT",
+      "label": "Department Reporting or College ID",
+      "isReferenceId": false,
+      "useForDisplay": true
+    },
+    {
+      "id": 2,
+      "name": "departmentReportingOrCollegePrefix",
+      "type": "TEXT",
+      "label": "Department Reporting or College Prefix"
+    },
+    {
+      "id": 3,
+      "name": "departmentReportingDescription",
+      "type": "TEXT",
+      "label": "Department Reporting or College Description"
+    },
+    {
+      "id": 4,
+      "name": "commentsOrSpecialInstructions",
+      "type": "TEXT"
+    },
+    {
+      "id": 5,
+      "name": "departmentReportingReferenceID",
+      "type": "TEXT",
+      "isReferenceId": false,
+      "useForDisplay": false,
+      "label": "Department Reporting Reference ID"
+    },
+    {
+      "id": 6,
+      "name": "submittedDate",
+      "type": "DATE",
+      "precision": "SECOND"
+    },
+    {
+      "id": 7,
+      "name": "submittedBy",
+      "type": "SINGLE_INSTANCE",
+      "useForDisplay": false,
+      "target": "WORKER",
+      "secureByTarget": true
+    }
+  ]
+}

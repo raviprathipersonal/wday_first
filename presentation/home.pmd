@@ -1,0 +1,251 @@
+{
+  "id": "home",
+  "securityDomains": [
+    "ManageCustomWorktags"
+  ],
+  "endPoints": [
+    {
+      "baseUrlType": "COMMON",
+      "name": "currLoginUser",
+      "authType": "sso",
+      "url": "/workers/me"
+    },
+    {
+      "baseUrlType": "WQL",
+      "name": "asuAuditWorktagsRequest",
+      "authType": "sso",
+      "_url": "/asuAuditWorktagsRequests",
+      "url": "<% 
+                  var limitScript = empty pagingVariables.limit ? 10 : pagingVariables.limit;
+                  var offsetScript = empty pagingVariables.offset ? 0 : pagingVariables.offset;
+                  var query = 'SELECT departmentOrCollegeID, departmentOrCollegePrefix, submittedBy, workdayID as id, asuAuditReferenceID, submittedDate, asuAuditDescription FROM ' + site.applicationId + '_asuAuditWorktagsRequests ORDER BY submittedDate DESC';
+                  return '/data?limit=' + limitScript + '&offset=' + offsetScript + '&query=' + query.urlEncode();
+                  //var query = 'SELECT workdayID as id, programReferenceID, programDescription, initiatedBy, requestSubmitted, cf_CFXTNDLRVBPStatus, cf_CFXTNDLRVCompletedOn FROM ' + site.applicationId + '_programRequests ORDER BY requestSubmitted DESC';
+                  //return '/data?limit=' + limitScript + '&offset=' + offsetScript + '&query=' + query.urlEncode();
+                %>"
+    }
+  ],
+  "presentation": {
+    "_pageType": "edit",
+    "enabled": false,
+    "title": {
+      "type": "title",
+      "label": "Optional Worktag Requests Dashboard"
+    },
+    "body": {
+      "type": "section",
+      "children": [
+        {
+          "type": "section",
+          "visible": true,
+          "children": [
+            {
+              "type": "readOnlyText",
+              "id": "helpText",
+              "value": "To review the businsess process approvals for your Worktag Requests, run the All Worktag Request Status report."
+            },
+            {
+              "type": "button",
+              "taskReference": {
+                "type": "taskReference",
+                "taskId": "asuAuditDashboard"
+              },
+              "label": "ASU Audit Worktag Dashboard",
+              "action": "LINK",
+              "commandHttpMethod": "GET"
+            },
+            {
+              "type": "button",
+              "taskReference": {
+                "type": "taskReference",
+                "taskId": "departmentReportingDashboard"
+              },
+              "label": "Department Reporting Worktag Dashboard",
+              "action": "LINK",
+              "commandHttpMethod": "GET"
+            },
+            {
+              "type": "button",
+              "taskReference": {
+                "type": "taskReference",
+                "taskId": "requestWorktag"
+              },
+              "label": "Request Worktag",
+              "action": "PRIMARY",
+              "commandHttpMethod": "GET"
+            },
+            {
+              "type": "grid",
+              "id": "myWorktagRequestsGrid",
+              "visible": "true",
+              "rows": "<% asuAuditWorktagsRequest.data %>",
+              "rowVariableName": "myWorktagRequests",
+              "columns": [
+                {
+                  "type": "column",
+                  "label": "Reference ID",
+                  "columnId": "c66",
+                  "cellTemplate": {
+                    "type": "section",
+                    "children": [
+                      {
+                        "type": "button",
+                        "label": "<% myWorktagRequests.asuAuditReferenceID %>",
+                        "value": "<% myWorktagRequests.id %>",
+                        "taskReference": {
+                          "type": "taskReference",
+                          "taskId": "viewDetails",
+                          "parameterBindings": {
+                            "requestId": "<% myWorktagRequests.id %>"
+                          }
+                        },
+                        "action": "LINK"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "column",
+                  "label": "Reference ID",
+                  "columnId": "c0",
+                  "cellTemplate": {
+                    "type": "text",
+                    "id": "colRequestID",
+                    "value": "<% myWorktagRequests.asuAuditReferenceID ?: '' %>"
+                  },
+                  "sortableAndFilterable": "true"
+                },
+                {
+                  "type": "column",
+                  "label": "Worktag Description",
+                  "columnId": "c1",
+                  "cellTemplate": {
+                    "type": "text",
+                    "id": "colWorktagDescription",
+                    "value": "<% myWorktagRequests.asuAuditDescription ?: '' %>"
+                  },
+                  "sortableAndFilterable": "true"
+                },
+                {
+                  "type": "column",
+                  "label": "Requested By",
+                  "columnId": "c2",
+                  "cellTemplate": {
+                    "type": "text",
+                    "id": "colRequestedBy",
+                    "value": "<% myWorktagRequests.submittedBy.descriptor ?: '' %>"
+                  },
+                  "sortableAndFilterable": "true"
+                },
+                {
+                  "type": "column",
+                  "label": "Requested On",
+                  "columnId": "c3",
+                  "cellTemplate": {
+                    "type": "date",
+                    "id": "colRequestedOn",
+                    "value": "<% myWorktagRequests.submittedDate ?: null %>"
+                  },
+                  "sortableAndFilterable": "true"
+                },
+                {
+                  "type": "column",
+                  "label": "Status",
+                  "columnId": "c4",
+                  "cellTemplate": {
+                    "type": "text",
+                    "id": "colStatus",
+                    "value": "Successfully Completed"
+                  },
+                  "sortableAndFilterable": "true"
+                },
+                {
+                  "type": "column",
+                  "label": "Completed On",
+                  "columnId": "c5",
+                  "cellTemplate": {
+                    "type": "date",
+                    "id": "colCompletedOn",
+                    "value": "<% myWorktagRequests.requestCompleted ?: null %>"
+                  },
+                  "sortableAndFilterable": "true"
+                },
+                {
+                  "type": "column",
+                  "label": "Actions",
+                  "columnId": "c6",
+                  "cellTemplate": {
+                    "type": "section",
+                    "children": [
+                      {
+                        "type": "button",
+                        "label": "View Details",
+                        "value": "<% myWorktagRequests.id %>",
+                        "taskReference": {
+                          "type": "taskReference",
+                          "taskId": "viewDetails",
+                          "parameterBindings": {
+                            "requestId": "<% myWorktagRequests.id %>"
+                          }
+                        },
+                        "action": "AUXILIARY",
+                        "commandHttpMethod": "GET"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "column",
+                  "label": "Department Or College ID",
+                  "columnId": "c7",
+                  "cellTemplate": {
+                    "type": "text",
+                    "id": "depCollID",
+                    "value": "<% myWorktagRequests.departmentOrCollegeID ?: '' %>"
+                  },
+                  "sortableAndFilterable": "true"
+                },
+                {
+                  "type": "column",
+                  "label": "Department Or College Prefix",
+                  "columnId": "c8",
+                  "cellTemplate": {
+                    "type": "text",
+                    "id": "depCollPrefix",
+                    "value": "<% myWorktagRequests.departmentOrCollegePrefix ?: '' %>"
+                  },
+                  "sortableAndFilterable": "true"
+                },
+                {
+                  "type": "column",
+                  "label": "Commments",
+                  "columnId": "c9",
+                  "cellTemplate": {
+                    "type": "text",
+                    "id": "comments",
+                    "value": "<% myWorktagRequests.commentsOrSpecialInstructions ?: '' %>"
+                  },
+                  "sortableAndFilterable": "true"
+                }
+              ]
+            },
+            {
+              "type": "pod",
+              "podId": "gridAcademicEmployee"
+            }
+          ]
+        }
+      ]
+    },
+    "footer": {
+      "type": "footer",
+      "children": [
+        {
+          "type": "richText",
+          "enabled": "false",
+          "value": "Powered By<br><b>Workday Extend</b>"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "podId": "fieldsASUAudit",
+  "seed": {
+    "parameters": [
+      "visibleOption"
+    ],
+    "template": {
+      "type": "section",
+      "id": "asuAuditSection",
+      "visible": "<% empty @@visibleOption@@ ? false : true %>",
+      "children": [
+        {
+          "type": "text",
+          "label": "Department or College",
+          "id": "departmentOrCollegeID",
+          "required": "false",
+          "guide": {
+            "type": "guide",
+            "id": "worktagNameGuide",
+            "text": "<% presentationLabels.worktagNameGuide %>"
+          },
+          "onChange": "<%
+                            if (!empty self.value){
+                              if (self.value.length() > 62) {
+                                self.setError('Department or College Description must not exceed 62 characters');
+                              } else {
+                                self.clearError();
+                              }
+                            } else {
+                              self.clearError();
+                            }
+                          %>",
+          "value": "<% asuAuditWorktagRequest.departmentOrCollegeID ?: '' %>",
+          "valueOutBinding": "asuAuditWorktagRequestsPOST.departmentOrCollegeID"
+        },
+        {
+          "type": "text",
+          "label": "Department or College Prefix:",
+          "id": "departmentOrCollegePrefix",
+          "required": "false",
+          "visible": "false",
+          "value": "<% asuAuditWorktagRequest.departmentOrCollegePrefix ?: '' %>",
+          "valueOutBinding": "asuAuditWorktagRequestsPOST.departmentOrCollegePrefix"
+        },
+        {
+          "type": "text",
+          "label": "ASU Audit Description:",
+          "id": "asuAuditDescription",
+          "required": "false",
+          "value": "<% asuAuditWorktagRequest.asuAuditDescription ?: '' %>",
+          "valueOutBinding": "asuAuditWorktagRequestsPOST.asuAuditDescription"
+        },
+        {
+          "type": "textArea",
+          "label": "Comments or Special Instructions:",
+          "id": "commentsOrSpecialInstructions",
+          "value": "<% asuAuditWorktagRequest.commentsOrSpecialInstructions ?: '' %>",
+          "valueOutBinding": "asuAuditWorktagRequestsPOST.commentsOrSpecialInstructions"
+        }
+      ]
+    }
+  }
+}

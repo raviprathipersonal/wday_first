@@ -1,0 +1,298 @@
+{
+  "id": "requestWorktag",
+  "securityDomains": [
+    "ManageCustomWorktags"
+  ],
+  "endPoints": [
+    {
+      "baseUrlType": "COMMON",
+      "name": "userInfo",
+      "authType": "sso",
+      "url": "/userInfo"
+    },
+    {
+      "baseUrlType": "COMMON",
+      "name": "currLoginUser",
+      "authType": "sso",
+      "url": "/workers/me"
+    },
+    {
+      "baseUrlType": "WQL",
+      "name": "worktagNameCheck",
+      "authType": "<% environment == 'WCPDEV' ? 'sso' : 'WCPISU' %>",
+      "url": "<%
+                if (typesOfWorktag.selectedEntries[0].id == 'ASU Audit') {
+                    var query = 'SELECT name FROM customOrganizations WHERE name = \\'' + proposedWorktagName + '\\'';
+                    return '/data?query=' + query.urlEncode();
+                }
+              %>",
+      "deferred": true,
+      "_comment": "At submission, this endpoint is used to check that the entered Worktag Name does not already exist"
+    }
+  ],
+  "outboundData": {
+    "outboundEndPoints": [
+      {
+        "name": "seqGenOrch",
+        "baseUrlType": "ORCHESTRATE",
+        "authType": "<% environment == 'WCPDEV' ? 'sso' : 'WCPISU' %>",
+        "url": "sequenceGenerator/launch",
+        "httpMethod": "POST",
+        "allowEmptyPayload": true,
+        "onSend": "<% return self.data %>",
+        "_comment": "Generates a new instance of the configured sequence generator to set the Program Code"
+      },
+      {
+        "name": "deptRepotIDGenOrch",
+        "baseUrlType": "ORCHESTRATE",
+        "authType": "<% environment == 'WCPDEV' ? 'sso' : 'WCPISU' %>",
+        "url": "sequenceGenerator/launch",
+        "httpMethod": "POST",
+        "allowEmptyPayload": true,
+        "onSend": "<% return self.data %>",
+        "_comment": "Generates a new instance of the configured sequence generator to set the Program Code"
+      },
+      {
+        "name": "asuAuditWorktagRequestsPOST",
+        "baseUrlType": "app",
+        "authType": "sso",
+        "url": "/asuAuditWorktagsRequests",
+        "httpMethod": "POST",
+        "onSend": "<%
+                    if (typesOfWorktag.selectedEntries[0].id == 'ASU Audit'){
+                        console.info('step1' + json:asJSON(self.data));
+                    self.data.put('submittedBy', {'id':currLoginUser.id}); 
+                    self.data.submittedBy.id = currLoginUser.id;
+                    console.info('step1' + json:asJSON(self.data));
+                    self.data.submittedDate = todayDate.value.format('yyyy-MM-dd\\'T\\'HH:mm:ss.SSS\\'Z\\'');
+                    console.info('step2' + json:asJSON(self.data));
+                    console.info('step3' + json:asJSON(self.data));
+                    self.data.asuAuditReferenceID = seqGenOrch.id;
+                    console.info('step4' + json:asJSON(self.data));
+                    return self.data;
+                    }
+                    %>",
+        "failOnStatusCodes": [
+          {
+            "code": 400
+          }
+        ]
+      },
+      {
+        "name": "createASUAuditWorktagRequest",
+        "baseUrlType": "BUSINESS-OBJECT",
+        "url": "/createASUAuditWorktagsRequestEvents",
+        "httpMethod": "POST",
+        "authType": "sso",
+        "onSend": "<%
+                   //Kicks off BP. Pass in ID of the Work Event business object and when it is successfully created will trigger BP. Name element is the name of the BP in lower camel case + 'Events' from the .businessprocess file
+                   if (typesOfWorktag.selectedEntries[0].id == 'Department Reporting'){
+                    console.info(json:asJSON(self.data));
+                    return self.data;
+                   }
+                   %>",
+        "values": [
+          {
+            "outboundPath": "businessProcessTarget.id",
+            "value": "<% //value must match name of the outbound endpoint that submits the BO, here 'createEvent' and 'id' is the WID of that BO
+                      asuAuditWorktagRequestsPOST.id %>"
+          }
+        ],
+        "_comment": "Kicks off the Create Worktag Request BP."
+      },
+      {
+        "name": "createDepartmentReportingWorktagRequest",
+        "baseUrlType": "BUSINESS-OBJECT",
+        "url": "/createDepartmentReportingWorktagRequestEvents",
+        "httpMethod": "POST",
+        "authType": "sso",
+        "onSend": "<%
+                   //Kicks off BP. Pass in ID of the Work Event business object and when it is successfully created will trigger BP. Name element is the name of the BP in lower camel case + 'Events' from the .businessprocess file
+                   if (typesOfWorktag.selectedEntries[0].id == 'Department Reporting'){
+                    console.info(json:asJSON(self.data));
+                    return self.data;
+                   }
+                   %>",
+        "values": [
+          {
+            "outboundPath": "businessProcessTarget.id",
+            "value": "<% //value must match name of the outbound endpoint that submits the BO, here 'createEvent' and 'id' is the WID of that BO
+                      asuAuditWorktagRequestsPOST.id %>"
+          }
+        ],
+        "_comment": "Kicks off the Create Worktag Request BP."
+      },
+      {
+        "name": "departmentReportingWorktagRequestTestsPOST",
+        "baseUrlType": "app",
+        "authType": "sso",
+        "url": "/departmentReportingWorktagRequestTests",
+        "httpMethod": "POST",
+        "onSend": "<%
+                    if (typesOfWorktag.selectedEntries[0].id == 'Department Reporting'){
+                        console.info('department reporting' + json:asJSON(self.data));
+                    self.data.put('submittedBy', {'id':currLoginUser.id}); 
+                    self.data.submittedBy.id = currLoginUser.id;
+                    console.info('step1' + json:asJSON(self.data));
+                    self.data.submittedDate = todayDate.value.format('yyyy-MM-dd\\'T\\'HH:mm:ss.SSS\\'Z\\'');
+                    console.info('step2' + json:asJSON(self.data));
+                    //self.data.put('asuAuditReferenceID', {'id':seqGenOrch.id});
+                    //console.info('step3' + json:asJSON(self.data));
+                    self.data.departmentReportingReferenceID = seqGenOrch.id;
+                    console.info('step4' + json:asJSON(self.data));
+                    return self.data;
+                    }
+                    %>",
+        "failOnStatusCodes": [
+          {
+            "code": 400
+          }
+        ]
+      },
+      {
+        "name": "departmentReportingRollWorktagRequestTestsPOST",
+        "baseUrlType": "app",
+        "authType": "sso",
+        "url": "/departmentReportingRollWorktagRequestTests",
+        "httpMethod": "POST",
+        "onSend": "<%
+                    if (typesOfWorktag.selectedEntries[0].id == 'Department Reporting Roll'){
+                        console.info('department reporting roll' + json:asJSON(self.data));
+                    /*self.data.put('submittedBy', {'id':currLoginUser.id}); 
+                    self.data.submittedBy.id = currLoginUser.id;
+                    console.info('step1' + json:asJSON(self.data));
+                    self.data.submittedDate = todayDate.value.format('yyyy-MM-dd\\'T\\'HH:mm:ss.SSS\\'Z\\'');
+                    console.info('step2' + json:asJSON(self.data));
+                    //self.data.put('asuAuditReferenceID', {'id':seqGenOrch.id});
+                    //console.info('step3' + json:asJSON(self.data));
+                    self.data.asuAuditReferenceID = seqGenOrch.id;
+                    console.info('step4' + json:asJSON(self.data));
+                    return self.data;*/
+                    }
+                    %>",
+        "failOnStatusCodes": [
+          {
+            "code": 400
+          }
+        ]
+      },
+      {
+        "name": "academicEmployeeWorktagRequestTestsPOST",
+        "baseUrlType": "app",
+        "authType": "sso",
+        "url": "/academicEmployeeWorktagRequestTests",
+        "httpMethod": "POST",
+        "onSend": "<%
+                    if (typesOfWorktag.selectedEntries[0].id == 'Academic Employee'){
+                        console.info('academic employee' + json:asJSON(self.data));
+                    /*self.data.put('submittedBy', {'id':currLoginUser.id}); 
+                    self.data.submittedBy.id = currLoginUser.id;
+                    console.info('step1' + json:asJSON(self.data));
+                    self.data.submittedDate = todayDate.value.format('yyyy-MM-dd\\'T\\'HH:mm:ss.SSS\\'Z\\'');
+                    console.info('step2' + json:asJSON(self.data));
+                    //self.data.put('asuAuditReferenceID', {'id':seqGenOrch.id});
+                    //console.info('step3' + json:asJSON(self.data));
+                    self.data.asuAuditReferenceID = seqGenOrch.id;
+                    console.info('step4' + json:asJSON(self.data));
+                    return self.data;*/
+                    }
+                    %>",
+        "failOnStatusCodes": [
+          {
+            "code": 400
+          }
+        ]
+      }
+    ]
+  },
+  "onSubmit": "<%
+                    //Checks first if the entered Worktag Name already exists. If first validation is passed, checks whether there are any non-allowed special characters in the name
+
+                    departmentOrCollegeID.clearError();
+                    var worktagName = departmentReportingOrCollegeID;
+
+                    if (worktagNameCheck.invoke({'proposedWorktagName':worktagName.value}).total != 0){
+                        worktagName.setError(presentationLabels.uniqueNameError);
+                    } else {
+                        departmentOrCollegeID.clearError();
+
+                        if (validate:match('[a-zA-Z0-9 -:&]+', worktagName.value)){
+                            departmentOrCollegeID.clearError();
+                        } else {
+                            departmentOrCollegeID.setError(presentationLabels.specialCharactersError);
+                        }
+                    }
+
+               %>",
+  "presentation": {
+    "headerSize": "VPS_DEFAULT",
+    "pageType": "edit",
+    "title": {
+      "type": "title",
+      "label": "Create Optional Worktag Request"
+    },
+    "body": {
+      "type": "section",
+      "horizontal": false,
+      "children": [
+        {
+          "type": "date",
+          "id": "todayDate",
+          "visible": false,
+          "datePrecision": "SECOND",
+          "value": "<% date:getTodaysDate(date:getDateTimeZone(userInfo.data[0].timezone)) %>"
+        },
+        {
+          "type": "section",
+          "id": "worktagInfo",
+          "title": "Optional Worktag Request Details",
+          "horizontal": false,
+          "children": [
+            {
+              "type": "pod",
+              "podId": "typeOfWorktag"
+            },
+            {
+              "type": "pod",
+              "podId": "fieldsASUAudit",
+              "parameters": {
+                "visibleOption": ""
+              }
+            },
+            {
+              "type": "pod",
+              "podId": "fieldsDepartmentReporting",
+              "parameters": {
+                "visibleOption": ""
+              }
+            },
+            {
+              "type": "pod",
+              "podId": "fieldsDepartmentReportingRoll",
+              "parameters": {
+                "visibleOption": ""
+              }
+            },
+            {
+              "type": "pod",
+              "podId": "fieldsAcademicEmployee",
+              "parameters": {
+                "visibleOption": ""
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "footer": {
+      "type": "footer",
+      "children": [
+        {
+          "type": "richText",
+          "enabled": "false",
+          "value": "Powered By Workday Extend"
+        }
+      ]
+    }
+  }
+}

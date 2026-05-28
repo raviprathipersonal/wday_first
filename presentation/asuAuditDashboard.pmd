@@ -1,0 +1,96 @@
+{
+  "id": "asuAuditDashboard",
+  "securityDomains": [
+    "ManageCustomWorktags"
+  ],
+  "endPoints": [
+    {
+      "baseUrlType": "COMMON",
+      "name": "currLoginUser",
+      "authType": "sso",
+      "url": "/workers/me"
+    },
+    {
+      "baseUrlType": "app",
+      "name": "asuAuditWorktagRequest",
+      "authType": "sso",
+      "url": "/asuAuditWorktagRequests",
+      "_exclude": "<% empty queryParams.requestId %>"
+    }
+  ],
+  "presentation": {
+    "_pageType": "edit",
+    "title": {
+      "type": "title",
+      "label": "ASU Audit Worktag Requests Dashboard"
+    },
+    "body": {
+      "type": "section",
+      "children": [
+        {
+          "type": "section",
+          "horizontal": true,
+          "children": [
+            {
+              "type": "button",
+              "taskReference": {
+                "type": "taskReference",
+                "taskId": "home"
+              },
+              "label": "Home",
+              "action": "PRIMARY",
+              "commandHttpMethod": "GET"
+            },
+            {
+              "type": "button",
+              "taskReference": {
+                "type": "taskReference",
+                "taskId": "requestWorktag"
+              },
+              "label": "Request Worktag",
+              "action": "PRIMARY",
+              "commandHttpMethod": "GET"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "visible": true,
+          "children": [
+            {
+              "type": "readOnlyText",
+              "id": "helpText",
+              "value": "To review the businsess process approvals for your Worktag Requests, run the All Worktag Request Status report."
+            },
+            {
+              "type": "pod",
+              "podId": "gridASUAudit"
+            },
+            {
+              "type": "pod",
+              "podId": "gridAcademicEmployee"
+            },
+            {
+              "type": "pod",
+              "podId": "gridDepartmentReporting"
+            },
+            {
+              "type": "pod",
+              "podId": "gridDepartmentReportingRoll"
+            }
+          ]
+        }
+      ]
+    },
+    "footer": {
+      "type": "footer",
+      "children": [
+        {
+          "type": "richText",
+          "enabled": "false",
+          "value": "Powered By<br><b>Workday Extend</b>"
+        }
+      ]
+    }
+  }
+}

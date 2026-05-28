@@ -1,0 +1,21 @@
+{
+  "id": "rptesting1_ttdjkc",
+  "languages": [
+    {
+      "code": "en-US",
+      "description": "English"
+    }
+  ],
+  "siteAuth": {
+    "authTypes": [
+      {
+        "scheme": "SSO",
+        "id": "sso"
+      }
+    ]
+  },
+  "siteId": "rptesting1_ttdjkc",
+  "cdnEnabled": true,
+  "siteProperties": [ ],
+  "applicationId": "rptesting1_ttdjkc"
+}

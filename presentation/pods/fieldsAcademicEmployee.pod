@@ -1,0 +1,61 @@
+{
+  "podId": "fieldsAcademicEmployee",
+  "seed": {
+    "parameters": [
+      "visibleOption"
+    ],
+    "template": {
+      "type": "section",
+      "horizontal": true,
+      "id": "academicEmployeeSection",
+      "visible": "false",
+      "children": [
+        {
+          "type": "text",
+          "label": "Department or College",
+          "id": "academicEmployee",
+          "required": "false",
+          "onChange": "<%
+                            if (!empty self.value){
+                              if (self.value.length() > 62) {
+                                self.setError('Department or College Description must not exceed 62 characters');
+                              } else {
+                                self.clearError();
+                              }
+                            } else {
+                              self.clearError();
+                            }
+                          %>",
+          "valueOutBinding": "academicEmployeeWorktagRequestTestsPOST.departmentOrCollegeID"
+        },
+        {
+          "type": "text",
+          "label": "Academic Employee Last Name:",
+          "id": "academicEmployeeLastName",
+          "required": "false",
+          "valueOutBinding": "academicEmployeeWorktagRequestTestsPOST.academicLastName"
+        },
+        {
+          "type": "text",
+          "label": "Academic Employee First Name:",
+          "id": "academicEmployeeFirstName",
+          "required": "false",
+          "valueOutBinding": "academicEmployeeWorktagRequestTestsPOST.academicFirstName"
+        },
+        {
+          "type": "text",
+          "label": "Academic Employee Last Four Digits of ASU Employee ID:",
+          "id": "academicEmployeeLastFourOfASUEmployeeID",
+          "required": "false",
+          "valueOutBinding": "academicEmployeeWorktagRequestTestsPOST.academicEmployeeIDLastFourDigits"
+        },
+        {
+          "type": "textArea",
+          "label": "Comments or Special Instructions:",
+          "id": "commentsOrspecialInstructions",
+          "valueOutBinding": "academicEmployeeWorktagRequestTestsPOST.commentsOrSpecialInstructions"
+        }
+      ]
+    }
+  }
+}

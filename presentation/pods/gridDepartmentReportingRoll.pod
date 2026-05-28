@@ -1,0 +1,112 @@
+{
+  "podId": "gridDepartmentReportingRoll",
+  "seed": {
+    "template": {
+      "type": "grid",
+      "id": "myDepartmentReportingRollRequestsGrid",
+      "visible": "false",
+      "enabled": "false",
+      "columns": [
+        {
+          "type": "column",
+          "label": "Reference ID",
+          "columnId": "c0",
+          "cellTemplate": {
+            "type": "text",
+            "id": "colRequestID",
+            "value": "<% myDepartmentReportingRollRequests.asuAuditReferenceID %>"
+          },
+          "sortableAndFilterable": "true"
+        },
+        {
+          "type": "column",
+          "label": "Worktag Description",
+          "columnId": "c1",
+          "cellTemplate": {
+            "type": "button",
+            "id": "colWorktagDescription",
+            "taskReference": {
+              "type": "taskReference",
+              "taskId": "review",
+              "parameterBindings": {
+                "asuAuditDescr": "<% myDepartmentReportingRollRequests.asuAuditDescription %>"
+              }
+            },
+            "action": "LINK",
+            "commandHttpMethod": "GET"
+          },
+          "sortableAndFilterable": "true"
+        },
+        {
+          "type": "column",
+          "label": "Requested By",
+          "columnId": "c2",
+          "cellTemplate": {
+            "type": "text",
+            "id": "colRequestedBy",
+            "value": "<% myDepartmentReportingRollRequests.submittedBy.descriptor ?: ' ' %>"
+          },
+          "sortableAndFilterable": "true"
+        },
+        {
+          "type": "column",
+          "label": "Requested On",
+          "columnId": "c3",
+          "cellTemplate": {
+            "type": "date",
+            "id": "colRequestedOn",
+            "value": "<% myDepartmentReportingRollRequests.submittedDate ?: null %>",
+            "datePrecision": "DAY"
+          },
+          "sortableAndFilterable": "true"
+        },
+        {
+          "type": "column",
+          "label": "Status",
+          "columnId": "c4",
+          "cellTemplate": {
+            "type": "text",
+            "id": "colStatus",
+            "value": "Successfully Completed"
+          },
+          "sortableAndFilterable": "true"
+        },
+        {
+          "type": "column",
+          "label": "Completed On",
+          "columnId": "c5",
+          "cellTemplate": {
+            "type": "date",
+            "id": "colCompletedOn",
+            "datePrecision": "DAY"
+          },
+          "sortableAndFilterable": "true"
+        },
+        {
+          "type": "column",
+          "label": "Actions",
+          "columnId": "c6",
+          "cellTemplate": {
+            "type": "section",
+            "children": [
+              {
+                "type": "button",
+                "label": "View Details",
+                "taskReference": {
+                  "type": "taskReference",
+                  "taskId": "viewDetails"
+                },
+                "action": "AUXILIARY",
+                "commandHttpMethod": "GET"
+              }
+            ]
+          }
+        }
+      ],
+      "rows": "<% asuAuditWorktagRequest.data %>",
+      "rowVariableName": "myDepartmentReportingRollRequests",
+      "doNotPutInTab": true,
+      "configurable": true
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": 1,
+  "name": "CreateASUAuditWorktagRequest",
+  "label": "Create ASU Audit Worktag Request",
+  "description": "Business Process Type for CreateASUAuditWorktagRequest",
+  "useForOrchestrate": true,
+  "allowsCancel": true,
+  "approvalStep": {
+    "pageRoute": "/approve/{eventId}",
+    "actions": [
+      "APPROVE",
+      "DENY",
+      "SEND_BACK"
+    ]
+  },
+  "actionSteps": [
+    {
+      "description": "Step to review Worktag Request",
+      "pageRoute": "/review/{eventStepId}",
+      "label": "Review Worktag Request",
+      "name": "ReviewCreateWorktagRequest",
+      "id": 1
+    }
+  ],
+  "targetBusinessObject": "ASUAuditWorktagsRequest",
+  "details": {
+    "pageRoute": "/details/{eventId}"
+  },
+  "revisePageRoute": "/revise/{eventStepId}",
+  "securityDomains": [
+    "ManageCustomWorktags"
+  ],
+  "allowsManualSendBack": true
+}

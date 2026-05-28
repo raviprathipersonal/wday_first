@@ -1,0 +1,179 @@
+{
+  "id": "review",
+  "securityDomains": [
+    "ManageCustomWorktags"
+  ],
+  "endPoints": [
+    {
+      "baseUrlType": "COMMON",
+      "name": "userInfo",
+      "authType": "sso",
+      "url": "/userInfo"
+    },
+    {
+      "baseUrlType": "COMMON",
+      "name": "currLoginUser",
+      "authType": "sso",
+      "url": "/workers/me"
+    },
+    {
+      "name": "bpEventStep",
+      "baseUrlType": "BUSINESS-PROCESS",
+      "url": "<%'/eventSteps/' + queryParams.eventStepId %>",
+      "authType": "sso",
+      "exclude": "<% empty queryParams.eventStepId %>"
+    },
+    {
+      "baseUrlType": "BUSINESS-OBJECT",
+      "name": "asuAuditWorktagRequest",
+      "authType": "sso",
+      "url": "<% '/asuAuditWorktagRequest/' + eventInfo.for.id %>",
+      "exclude": "<% empty queryParams.eventStepId %>"
+    },
+    {
+      "baseUrlType": "WQL",
+      "name": "programNameCheck",
+      "authType": "<% environment == 'WCPDEV' ? 'sso' : 'WCPISU' %>",
+      "url": "<%
+              var query = 'SELECT programName FROM programs WHERE programName = \\'' + proposedProgramName + '\\'';
+              return '/data?query=' + query.urlEncode();
+              %>",
+      "deferred": true
+    }
+  ],
+  "outboundData": {
+    "outboundEndPoints": [
+      {
+        "baseUrlType": "BUSINESS-OBJECT",
+        "name": "asuAuditWorktagRequestPATCH",
+        "authType": "<% environment == 'WCPDEV' ? 'sso' : 'WCPISU' %>",
+        "url": "<% '/asuAuditWorktadRequests/' + asuAuditReferenceID.id %>",
+        "httpMethod": "PATCH",
+        "onSend": "<%
+                    console.info('step4' + json:asJSON(self.data));
+                    return self.data;
+                    %>",
+        "failOnStatusCodes": [
+          {
+            "code": 400
+          }
+        ],
+        "_comment": "Creates program request"
+      },
+      {
+        "name": "submitStep",
+        "baseUrlType": "BUSINESS-PROCESS",
+        "url": "<% '/eventSteps/' + queryParams.eventStepId + '/submit' %>",
+        "httpMethod": "POST",
+        "authType": "sso",
+        "values": [
+          {
+            "outboundPath": "stepAction.id",
+            "value": "d9e4223e446c11de98360015c5e6daf6"
+          }
+        ],
+        "onSend": "<%
+                   //Uncomment the below lines only for debugging purposes
+                   //console.info(json:asJSON(self.data));
+                   return self.data;
+                   %>"
+      }
+    ]
+  },
+  "presentation": {
+    "headerSize": "VPS_DEFAULT",
+    "pageType": "edit",
+    "title": {
+      "type": "title",
+      "label": "Review Worktag Request"
+    },
+    "body": {
+      "type": "section",
+      "children": [
+        {
+          "type": "richText",
+          "enabled": false,
+          "render": "<% !empty(eventComments.data)%>",
+          "label": "Process Comments:",
+          "value": "<%
+                    var allComments = '';
+                    for (var x : eventComments.data){
+                        var comment = 'Comment from ' + x.person.descriptor + ' on ' + x.commentDate.substring(0,10) + ': ' + x.comment + '<br>';
+                        allComments = allComments + comment;
+                    };
+
+                    return allComments;
+                  %>",
+          "_comment": "Displays BP comments to show send back reasons"
+        },
+        {
+          "type": "date",
+          "id": "todayDate",
+          "visible": false,
+          "datePrecision": "SECOND",
+          "value": "<% date:getTodaysDate(date:getDateTimeZone(userInfo.data[0].timezone)) %>"
+        },
+        {
+          "type": "richText",
+          "enabled": false,
+          "value": "<% presentationLabels.reviewHelpText %>"
+        },
+        {
+          "type": "section",
+          "id": "worktagInfo",
+          "title": "Worktag Information:",
+          "horizontal": false,
+          "children": [
+            {
+              "type": "text",
+              "id": "departmentOrCollegeID",
+              "required": false,
+              "label": "Department or College",
+              "value": "<% asuAuditWorktagRequests.departmentOrCollegeID ?: '' %>",
+              "valueOutBinding": "asuAuditWorktagRequestPATCH.departmentOrCollegeID",
+              "onChange": "<%
+                              if (!empty self.value){
+                                if (self.value.length() > 62) {
+                                  self.setError('Department or College Description must not exceed 62 characters');
+                                } else {
+                                  self.clearError();
+                                }
+                              } else {
+                                self.clearError();
+                              }
+                            %>",
+              "guide": {
+                "type": "guide",
+                "id": "programNameGuide",
+                "text": "<% presentationLabels.programNameGuide %>"
+              }
+            },
+            {
+              "type": "text",
+              "id": "departmentOrCollegePrefix",
+              "required": false,
+              "label": "Department or College Prefix:",
+              "value": "",
+              "valueOutBinding": "asuAuditWorktagRequestPATCH.departmentOrCollegePrefix"
+            },
+            {
+              "type": "text",
+              "id": "asuAuditDescription",
+              "required": false,
+              "label": "ASU Audit Description:",
+              "value": "",
+              "valueOutBinding": "asuAuditWorktagRequestPATCH.asuAuditDescription"
+            },
+            {
+              "type": "textArea",
+              "id": "commentsOrSpecialInstructions",
+              "label": "Comments or Special Instructions:",
+              "value": "",
+              "valueOutBinding": "asuAuditWorktagRequestPATCH.commentsOrSpecialInstructions"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

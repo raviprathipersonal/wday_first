@@ -1,0 +1,21 @@
+{
+  "id": "ttAiWidgetTestLoad_sghrnq",
+  "languages": [
+    {
+      "code": "en-US",
+      "description": "English"
+    }
+  ],
+  "siteAuth": {
+    "authTypes": [
+      {
+        "scheme": "SSO",
+        "id": "sso"
+      }
+    ]
+  },
+  "siteId": "ttAiWidgetTestLoad_sghrnq",
+  "cdnEnabled": true,
+  "siteProperties": [ ],
+  "applicationId": "ttAiWidgetTestLoad_sghrnq"
+}

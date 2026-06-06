@@ -1,0 +1,96 @@
+{
+  "id": "createGoals",
+  "endPoints": [
+    {
+      "name": "me",
+      "baseUrlType": "workday-staffing",
+      "url": "workers/me",
+      "authType": "sso"
+    },
+    {
+      "name": "getCompetencies",
+      "url": "<%
+                  var userWid = me.id;
+                  var WQLStr = 'SELECT legalName, jobProfile, cf_JobProfileCompetencies FROM workersForHCMReporting (dataSourceFilter = allActiveWorkers, workerTypes = (d588c41a446c11de98360015c5e6daf6)) where workdayID = \"' +  userWid + '\"';
+                  console.info('WQL Statement: ' + WQLStr);
+                  return '/data?query=' + string:urlEncode(WQLStr);
+                %>",
+      "exclude": false,
+      "authType": "sso",
+      "baseUrlType": "workday-wql",
+      "failOnStatusCodes": [
+        {
+          "code": 400
+        },
+        {
+          "code": 403
+        },
+        {
+          "code": 404
+        },
+        {
+          "code": 500
+        }
+      ]
+    }
+  ],
+  "presentation": {
+    "title": {
+      "type": "title",
+      "label": "Goal Setting"
+    },
+    "body": {
+      "type": "section",
+      "horizontal": false,
+      "children": [
+        {
+          "type": "section",
+          "horizontal": false,
+          "children": [
+            {
+              "type": "richText",
+              "id": "info",
+              "label": "Instructions",
+              "enabled": false,
+              "value": "<% var responeStr = 'This page will help you to create your goals quickly and efficiently.  As a reminder, you must include which Skill or Competency you will be using to achieve this goal.  Here is the list of Competencies associated with your job profile:<b><i>';
+                          var goalStr = '';
+                          for (var item : getCompetencies.data[0].cf_JobProfileCompetencies)
+                          {
+                            goalStr = goalStr + ' ' + item.descriptor + ',';                
+                          }
+                          goalStr = goalStr.removeEnd(',')
+                          return responeStr + goalStr + '</i></b>.' %>"
+            },
+            {
+              "type": "text",
+              "label": "Enter the Competency or Skill will you use to achieve this goal",
+              "id": "competency"
+            },
+            {
+              "type": "richText",
+              "id": "objective",
+              "label": "Provide a brief description of the goal"
+            },
+            {
+              "type": "richText",
+              "id": "goal",
+              "label": "Goal Description",
+              "valueOutBinding": "createGoal.description"
+            }
+          ]
+        }
+      ]
+    },
+    "pageType": "EDIT"
+  },
+  "footer": {
+    "type": "footer",
+    "children": [
+      {
+        "type": "richText",
+        "enabled": false,
+        "value": "Powered By<br/><b>Workday Extend 🎟️</b>"
+      }
+    ]
+  }
+}

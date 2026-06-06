@@ -1,0 +1,6 @@
+{
+  "id": 1,
+  "name": "MomSecurityDomain",
+  "enabledForPageSecurity": false,
+  "enabledForOrchestrationSecurity": false
+}

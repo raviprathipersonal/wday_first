@@ -1,0 +1,24 @@
+{
+  "id": 1,
+  "name": "MassOperationTracking",
+  "label": "Mass Operation Tracking",
+  "defaultSecurityDomains": [
+    "MomSecurityDomain"
+  ],
+  "defaultCollection": {
+    "name": "massOperationTrackings",
+    "label": "Mass Operation Trackings"
+  },
+  "fields": [
+    {
+      "id": 1,
+      "name": "transactionType",
+      "type": "TEXT",
+      "isReferenceId": false,
+      "useForDisplay": false,
+      "isPurgeable": false,
+      "enableIndex": false,
+      "enableSearch": false
+    }
+  ]
+}
